@@ -111,45 +111,11 @@ class PriorityAdvisor:
         Call LLM API to suggest priority (optional, experimental).
         Requires OPEN_API_KEY environment variable.
         Returns None on timeout or error (triggers fallback to heuristic).
+        
+        Note: LLM integration is currently disabled for MVP.
+        To enable OpenAI integration, uncomment the code block below and
+        install openai package: pip install openai
         """
-        # Placeholder for LLM integration
-        # To use OpenAI, uncomment the code below and install openai package:
-        # pip install openai
-        """
-        try:
-            import openai
-            from openai import OpenAI
-
-            client = OpenAI(api_key=self.api_key)
-
-            prompt = f"""
-You are a task prioritization expert. Analyze the following task and suggest a priority level.
-Return ONLY one of: LOW, MEDIUM, HIGH, CRITICAL
-
-Task:
-Title: {task.title}
-Description: {task.description or 'N/A'}
-Due Date: {task.due_date or 'N/A'}
-Assignee: {task.assignee or 'N/A'}
-Current Status: {task.status}
-"""
-
-            response = client.chat.completions.create(
-                model="gpt-3.5-turbo",
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=10,
-                timeout=self.llm_timeout,
-            )
-
-            suggested = response.choices[0].message.content.strip().upper()
-            if suggested in ["LOW", "MEDIUM", "HIGH", "CRITICAL"]:
-                logger.info(f"LLM suggested priority: {suggested}")
-                return TaskPriority(suggested)
-
-        except Exception as e:
-            logger.warning(f"LLM call failed: {e}")
-            return None
-        """
-
         # Current implementation: no external LLM call (safe default)
+        # Future LLM implementation would go here
         return None
