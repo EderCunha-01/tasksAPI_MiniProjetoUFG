@@ -5,6 +5,8 @@ FastAPI Backend Application
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.task_routes import router as task_router
+
 # Initialize FastAPI application
 app = FastAPI(
     title="Meu Backend API",
@@ -20,6 +22,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Include API routers
+app.include_router(task_router)
 
 
 # Exemplo de rota de saudação
